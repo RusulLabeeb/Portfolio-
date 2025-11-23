@@ -1,0 +1,43 @@
+@import "tailwindcss/preflight";
+@tailwind utilities;
+
+/* الخطوط والأبعاد لملء الشاشة */
+
+
+
+/* 1. إعداد الشاشة الكاملة والخلفية الداكنة */
+html, body {
+    height: 100%;
+    margin: 0;
+    scroll-behavior: smooth;
+    font-family: 'Inter', sans-serif; 
+}
+
+/* الخلفية الداكنة مع مؤثر الأورورا */
+body {
+    background: radial-gradient(circle at top left, #1f2937 0%, #111827 50%, #000000 100%);
+    background-size: 400% 400%;
+    animation: gradient-animation 15s ease infinite;
+    color: #F3F4F6; 
+}
+
+/* حركة الخلفية لإعطاء تأثير الأورورا البطيء */
+@keyframes gradient-animation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 2. كلاس Glassmorphism */
+.glass-card {
+    background: rgba(30, 41, 59, 0.4); /* خلفية شبه شفافة */
+    backdrop-filter: blur(10px); /* تأثير الزجاج الضبابي */
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(100, 116, 139, 0.3); /* حدود شفافة */
+    border-radius: 15px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2); 
+}
+
+.transition-smooth {
+    transition: all 0.3s ease-in-out;
+}
